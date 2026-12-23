@@ -11,7 +11,7 @@ const COLORS=[0xffcf3f,0xff5d5d,0x4dd0e1,0x9ccc65,0xba68c8,0xff8a65,0x64b5f6,0xf
 const NAMES=["YOU","RUBY","CYAN","MINT","VIOLET","EMBER","SKY","ROSE"];
 let karts=[],boxes=[],shells=[],state="grid",count=3.2,raceTime=0,keys={},finished=0;
 // --- three.js scene ---
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(W,H);renderer.shadowMap.enabled=true;
 document.getElementById("gl").appendChild(renderer.domElement);
 const scene=new THREE.Scene();
