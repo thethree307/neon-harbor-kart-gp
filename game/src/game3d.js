@@ -34,7 +34,7 @@ function ribbon(lat0,lat1,y,color,step=2){
 }
 ribbon(-ROAD/2-7,ROAD/2+7,0.02,0xe2543e);
 ribbon(-ROAD/2,ROAD/2,0.06,0x3a4055);
-ribbon(-2.5,2.5,0.09,0xf5f5f5,6);
+ribbon(-1.2,1.2,0.09,0xf5f5f5,6);
 // start gantry + checkered line
 (function(){const p=trackPoint(0,0),c=to3(p.x,p.y);
   for(let r=0;r<8;r++){const q=trackPoint(0,-ROAD/2+ (r+0.5)*ROAD/8);const v=to3(q.x,q.y);
@@ -122,6 +122,7 @@ function step(dt){
       if(keys["arrowup"]||keys["w"])throttle=1;
       if(keys["arrowdown"]||keys["s"])throttle=-0.5;
       k.drift=(keys["shift"]&&steer!==0&&k.speed>120)?1:0;
+      if(throttle===0&&steer===0){const ahead=trackPoint(k.s+26,0);const want=Math.atan2(ahead.y-k.y,ahead.x-k.x);const diff=((want-k.ang+Math.PI*3)%TAU)-Math.PI;steer=Math.max(-1,Math.min(1,diff*2.4));throttle=0.92;k.drift=Math.abs(diff)>0.55&&k.speed>150?1:0;if(k.item)useItem(k)}
       if(keys[" "]){useItem(k);keys[" "]=false}
     }else{
       const ahead=trackPoint(k.s+26,k.lat*0.7);
@@ -182,8 +183,8 @@ function render(){
     b.mesh.visible=b.on;b.mesh.position.set(v.x,3+Math.sin(raceTime*3+b.s)*0.7,v.z);b.mesh.rotation.y=raceTime*2+b.s}
   const me=karts[0];
   if(me&&(state==="race"||state==="count"||state==="done")){
-    const back=to3(me.x-Math.cos(me.ang)*64,me.y-Math.sin(me.ang)*64);
-    camera.position.lerp(new THREE.Vector3(back.x,26,back.z),0.12);
+    const back=to3(me.x-Math.cos(me.ang)*52,me.y-Math.sin(me.ang)*52);
+    camera.position.lerp(new THREE.Vector3(back.x,17,back.z),0.12);
     const look=to3(me.x+Math.cos(me.ang)*70,me.y+Math.sin(me.ang)*70);
     camera.lookAt(look.x,3,look.z);
   }else{camera.position.set(0,300,330);camera.lookAt(0,0,0)}
