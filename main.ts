@@ -1,4 +1,8 @@
-// Neon Harbor Kart GP — 3D sunset-harbor kart racer: 8-kart grid, item boxes, drift, 3 laps.
+// Neon Harbor Kart GP entry point.
+// A 3D sunset-harbor kart racer built with three.js: eight karts on the grid,
+// three laps around cranes, containers, a lighthouse and palms.
+// Item boxes grant BOOST, SHELL or STAR; Shift drifts the harbor bends.
+// This file packages game/ and screenshots/ and writes dossier.json.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
@@ -163,3 +167,4 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+// Neon Harbor Kart GP entry 
